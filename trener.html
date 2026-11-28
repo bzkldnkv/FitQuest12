@@ -154,7 +154,6 @@ label.fl{display:block;font-size:13px;color:var(--tx2);font-weight:600;margin:12
 </style></head>
 <body>
 <div id="errbox" class="errbox"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0d9488"/><stop offset="100%" stop-color="#14b8a6"/></linearGradient></defs></svg>
 <header class="hdr"><div class="hdr-in">
 <div class="hbtn" style="margin-left:0"><button class="btn ghost sm" id="burger" data-act="burger" style="width:42px;justify-content:center;padding:11px 0" aria-label="Меню"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div class="logo" style="margin-right:auto">FitQuest</div>
@@ -181,10 +180,7 @@ dumbbell:'<svg class="ico" viewBox="0 0 24 24" style="width:46px;height:46px;str
 };
 function ico(n){return ICONS[n]||'';}
 function ini(n){return n.split(/[\s-]+/).slice(0,2).map(function(w){return w?w[0].toUpperCase():''}).join('');}
-/* Цвет аватара — только из безопасной палитры hex */
-var PAL=/^#[0-9a-fA-F]{3,8}$/;
-function safeCol(c){return PAL.test(c&&c.c)?c.c:'#0d9488';}
-function avh(c,s){return '<span class="av'+(s?' sm':'')+'" style="background:'+safeCol(c)+'">'+ini(c.name)+'</span>';}
+function avh(c,s){return '<span class="av'+(s?' sm':'')+'" style="background:'+c.c+'">'+ini(c.name)+'</span>';}
 /* Случайный код приглашения: буквы и цифры, без похожих символов */
 function genCode(){var abc='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<4;i++)s+=abc[Math.floor(Math.random()*abc.length)];return 'FIT-'+s;}
 var EXLIB=[
@@ -292,12 +288,12 @@ var EXLIB=[
 {n:'Боковые махи',m:'Пилатес',d:'Ягодицы и косые мышцы',t:'Корпус в прямой линии, нога движется от бедра',v:''},
 {n:'Мост пилатес',m:'Пилатес',d:'Ягодицы и подвижность позвоночника',t:'Позвонок за позвонком вверх и вниз',v:''}
 ];
-var KEY='fitquest_v3';
-function demo(){return{auth:false,theme:'light',invite:genCode(),widgets:[],dashOrder:[],secOrder:[],clientSort:'xp',log:[],notifs:[],
+var KEY='fitquest_v4';
+function demo(){return{auth:false,theme:'light',pass:'1234',invite:genCode(),widgets:[],dashOrder:[],secOrder:[],clientSort:'xp',log:[],notifs:[],
 clients:[
 {id:'c1',name:'Анна Смирнова',login:'anna',pass:'1234',c:'#f59e0b',xp:420,streak:5,blockDay:5,blockLen:21,lastActive:2,notes:'Любит утренние тренировки',tags:['пилатес','спина'],lastApproved:null,unread:1,quests:[{n:'Блок «Спина и осанка»',d:5,t:21},{n:'Привычка: 8000 шагов',d:12,t:30}],measures:[{d:'01.10',w:62.5},{d:'08.10',w:62.1},{d:'15.10',w:61.4},{d:'22.10',w:60.9},{d:'29.10',w:60.2}],chat:[{who:'them',t:'Готова к отчёту за завтра!'}],report:{quest:'Пилатес и укрепление спины',date:'сегодня',text:'Выполнила всю программу, спина не болит'}},
 {id:'c2',name:'Иван Петров',login:'ivan',pass:'1234',c:'#3b82f6',xp:150,streak:0,blockDay:2,blockLen:21,lastActive:7,notes:'Нужно вернуть к тренировкам',tags:['новичок'],lastApproved:null,unread:0,quests:[{n:'Блок «База: всё тело»',d:2,t:21}],measures:[{d:'20.10',w:84.0},{d:'27.10',w:83.2}],chat:[],report:null}],
-sessions:[{id:'s1',date:0,time:'10:00',title:'Пилатес (группа)',type:'group',ex:'Суставная разминка\nСотня\nМост пилатес\nПоза ребёнка',who:['c1'],done:['c1']},{id:'s2',date:0,time:'18:30',title:'Индивидуальная',type:'indiv',ex:'Суставная разминка\nПриседания без веса\nОтжимания от пола\nПланка\nСкручивания\nПоза ребёнка',who:['c2'],done:[]},{id:'s3',date:1,time:'09:00',title:'Онлайн',type:'online',ex:'',who:['c1'],done:[]},{id:'s4',date:3,time:'19:00',title:'Кроссфит (группа)',type:'group',ex:'',who:['c1','c2'],done:[]},{id:'s5',date:-1,time:'11:00',title:'Растяжка',type:'indiv',ex:'',who:['c1'],done:['c1']}],
+sessions:[{id:'s1',date:offToIso(0),time:'10:00',title:'Пилатес (группа)',type:'group',ex:'Суставная разминка\nСотня\nМост пилатес\nПоза ребёнка',who:['c1'],done:['c1']},{id:'s2',date:offToIso(0),time:'18:30',title:'Индивидуальная',type:'indiv',ex:'Суставная разминка\nПриседания без веса\nОтжимания от пола\nПланка\nСкручивания\nПоза ребёнка',who:['c2'],done:[]},{id:'s3',date:offToIso(1),time:'09:00',title:'Онлайн',type:'online',ex:'',who:['c1'],done:[]},{id:'s4',date:offToIso(3),time:'19:00',title:'Кроссфит (группа)',type:'group',ex:'',who:['c1','c2'],done:[]},{id:'s5',date:offToIso(-1),time:'11:00',title:'Растяжка',type:'indiv',ex:'',who:['c1'],done:['c1']}],
 rewards:[{n:'Скидка 10% на месяц',cost:300},{n:'Гостевой визит для друга',cost:500},{n:'Фитнес-марафон бесплатно',cost:1000}],purchases:[]};}
 function load(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r);}catch(e){}return demo();}
 var S=load();
@@ -305,14 +301,13 @@ function normalize(){
 if(!S.widgets)S.widgets=[];if(!S.dashHide)S.dashHide=[];if(!S.dashOrder)S.dashOrder=[];
 if(!S.secOrder)S.secOrder=[];if(!S.log)S.log=[];if(!S.notifs)S.notifs=[];
 if(!S.clientSort)S.clientSort='xp';
+if(!S.pass)S.pass='1234';
 if(S.calMode!=='list'&&S.calMode!=='cal')S.calMode='cal';
 if(S.calSel==null)S.calSel=0;if(S.calM==null)S.calM=0;
 if(S.calOpen==null)S.calOpen=false;
 if(!S.invite)S.invite=genCode();
 if(!S.rewards)S.rewards=[];if(!S.purchases)S.purchases=[];
 S.clients.forEach(function(c){if(!c.lastApproved)c.lastApproved=null;if(!c.chat)c.chat=[];if(!c.tags)c.tags=[];if(c.unread==null)c.unread=0;});
-/* Миграция дат: старые смещения → абсолютные даты ISO */
-S.sessions.forEach(function(s){if(!s.iso){s.iso=iso(dateFromOff(+s.date||0));delete s.date;}});
 ensureEx();}
 function ensureEx(){if(!S.exlib||!S.exlib.length)S.exlib=EXLIB.slice();}
 normalize();
@@ -325,8 +320,8 @@ function dayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function dateFromOff(off){var d=today0();d.setDate(d.getDate()+off);return d;}
 function offToIso(off){return iso(dateFromOff(off));}
-/* Смещение занятия от сегодняшнего дня (абсолютная дата → смещение) */
-function sessOff(s){if(!s.iso)return +s.date||0;return Math.round((new Date(s.iso+'T00:00:00')-today0())/86400000);}
+/* Занятия хранятся ISO-датой 'YYYY-MM-DD' — не «прилипают» к текущему дню */
+function sessionOff(s){var p=String(s.date).split('-');var d=new Date(+p[0],+p[1]-1,+p[2]);d.setHours(0,0,0,0);return Math.round((d-today0())/86400000);}
 var MON=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
 function fmt(d){return d.getDate()+' '+MON[d.getMonth()];}
 function greet(){var h=new Date().getHours();return h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер';}
@@ -337,7 +332,7 @@ function closeDrawer(){document.body.classList.remove('sideopen');var s=document
 var VIEW='dash',TABS={dash:'dash|Дашборд',clients:'users|Клиенты',chats:'msg|Чаты',schedule:'calendar|Расписание',checks:'check|Проверки',shop:'box|Лавка',settings:'gear|Настройки'};
 function clientById(id){for(var i=0;i<S.clients.length;i++)if(S.clients[i].id===id)return S.clients[i];return null;}
 function doneCount(cid){return S.sessions.filter(function(s){return (s.done||[]).indexOf(cid)>=0;}).length;}
-function ring(pct){pct=Math.max(0,Math.min(100,pct));var r=16,c=2*Math.PI*r;return '<svg class="ring" viewBox="0 0 40 40"><circle class="bg" cx="20" cy="20" r="'+r+'" fill="none" stroke-width="4"/><circle class="fg" cx="20" cy="20" r="'+r+'" fill="none" stroke-width="4" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c-c*pct/100)+'" transform="rotate(-90 20 20)"/><text x="20" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">'+pct+'%</text></svg>';}
+function ring(pct){pct=Math.max(0,Math.min(100,pct));var r=16,c=2*Math.PI*r;return '<svg class="ring" viewBox="0 0 40 40"><defs><linearGradient id="grad"><stop offset="0%" stop-color="#0d9488"/><stop offset="100%" stop-color="#14b8a6"/></linearGradient></defs><circle class="bg" cx="20" cy="20" r="'+r+'" fill="none" stroke-width="4"/><circle class="fg" cx="20" cy="20" r="'+r+'" fill="none" stroke-width="4" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c-c*pct/100)+'" transform="rotate(-90 20 20)"/><text x="20" y="24" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">'+pct+'%</text></svg>';}
 function applyTheme(){var t=S.theme;if(t==='auto'){t=(new Date().getHours()>=20||new Date().getHours()<8)?'dark':'light';}document.body.classList.toggle('dark',t==='dark');var b=document.getElementById('themeBtn');if(b)b.innerHTML=t==='dark'?ico('sun'):ico('moon');}
 function setTheme(){S.theme=document.body.classList.contains('dark')?'light':'dark';save();renderNav();applyTheme();}
 function unreadTotal(){var n=0;S.clients.forEach(function(c){n+=(c.unread||0);});return n;}
@@ -397,7 +392,7 @@ function srcList(){return [['clients','Клиенты'],['checks','Ждут пр
 function srcValue(k){
 if(k==='clients')return String(S.clients.length);
 if(k==='checks')return String(S.clients.filter(function(c){return c.report;}).length);
-if(k==='done'){var d=0;S.sessions.filter(function(s){return sessOff(s)===0;}).forEach(function(s){d+=(s.done||[]).length;});return String(d);}
+if(k==='done'){var d=0;S.sessions.filter(function(s){return sessionOff(s)===0;}).forEach(function(s){d+=(s.done||[]).length;});return String(d);}
 if(k==='ex')return String(exlibUse().length);
 return '';}
 function srcName(k){var f=srcList().filter(function(x){return x[0]===k;});return f.length?f[1]:'';}
@@ -463,7 +458,7 @@ sc.setAttribute('draggable','true');
 sc.addEventListener('dragstart',function(e){dsec=sc;sc.classList.add('dragging');try{e.dataTransfer.setData('text/plain',sc.dataset.sec);}catch(e2){}e.dataTransfer.effectAllowed='move';});
 sc.addEventListener('dragend',function(){sc.classList.remove('dragging');dsec=null;});
 sc.addEventListener('dragover',function(e){e.preventDefault();if(sc!==dsec)sc.classList.add('drag-over');});
-sc.addEventListener('dragleave',function(){sc.classList.remove('drag-over');});
+sc.addEventListener('dragleave',function(){t2();function t2(){sc.classList.remove('drag-over');}});
 sc.addEventListener('drop',function(e){e.preventDefault();sc.classList.remove('drag-over');
 if(dsec&&dsec!==sc){
 var p=sc.parentNode;
@@ -474,7 +469,7 @@ dsec=null;});});}}
 function rDash(){
 var risk=S.clients.filter(function(c){return c.lastActive>=7;});
 var top=S.clients.slice().sort(function(a,b){return b.xp-a.xp;}).slice(0,3);
-var today=S.sessions.filter(function(s){return sessOff(s)===0;}).sort(function(a,b){return a.time<b.time?-1:1;});
+var today=S.sessions.filter(function(s){return sessionOff(s)===0;});
 var tilesHtml='',shown=0;
 orderedWidgets().forEach(function(w){if(hiddenKey(w.k))return;shown++;
 tilesHtml+='<div class="card tile" data-k="'+w.k+'"><div class="lbl">'+esc(w.n)+'</div><div class="val">'+esc(w.v)+'</div>'+(w.src?'<div class="src">'+esc(srcName(w.src))+'</div>':'')+'</div>';});
@@ -513,7 +508,7 @@ if(st==='xp')arr.sort(function(a,b){return b.xp-a.xp;});
 else if(st==='name')arr.sort(function(a,b){return a.name.localeCompare(b.name,'ru');});
 else if(st==='risk')arr.sort(function(a,b){return b.lastActive-a.lastActive;});
 arr.forEach(function(c){var pct=Math.round(c.blockDay/c.blockLen*100);
-h+='<div class="item" data-act="client" data-id="'+c.id+'"><div class="av" style="background:'+safeCol(c)+'">'+ini(c.name)+'</div><div style="flex:1;min-width:0"><b>'+esc(c.name)+'</b><div style="font-size:12.5px;color:var(--tx2);margin-top:2px">'+Math.floor(c.xp/100+1)+' уровень · '+c.xp+' XP · серия '+c.streak+'</div></div><div class="row" style="gap:8px">'+(c.lastActive>=7?'<span class="pill red">риск</span>':'')+ring(pct)+'</div></div>';});
+h+='<div class="item" data-act="client" data-id="'+c.id+'"><div class="av" style="background:'+c.c+'">'+ini(c.name)+'</div><div style="flex:1;min-width:0"><b>'+esc(c.name)+'</b><div style="font-size:12.5px;color:var(--tx2);margin-top:2px">'+Math.floor(c.xp/100+1)+' уровень · '+c.xp+' XP · серия '+c.streak+'</div></div><div class="row" style="gap:8px">'+(c.lastActive>=7?'<span class="pill red">риск</span>':'')+ring(pct)+'</div></div>';});
 return h||'<div class="empty">Никого не нашлось</div>';}
 function rClients(){var h='<h1 class="title">Клиенты</h1><div class="row" style="margin:18px 0 14px"><input class="inp" id="cq" placeholder="Поиск по имени или тегу…" style="flex:1;min-width:180px" oninput="cSearch()"><select class="inp" id="csort" onchange="cSortChange()" style="width:auto;padding-right:34px"><option value="xp"'+(S.clientSort==='xp'?' selected':'')+'>По XP</option><option value="name"'+(S.clientSort==='name'?' selected':'')+'>По имени</option><option value="risk"'+(S.clientSort==='risk'?' selected':'')+'>По активности</option></select><button class="btn" data-act="addclient">Добавить</button></div><div class="list" id="clist">'+clientItems()+'</div>';
 return h;}
@@ -540,12 +535,10 @@ if(!S.clients.length)h+='<div class="empty">Клиентов пока нет —
 return h+'</div>';}
 function openChat(id){var c=clientById(id);if(!c)return;window._chatCid=id;
 if(c.unread){c.unread=0;save();updateBell();}
-go('chats');var b=document.getElementById('chatbox');if(b)b.scrollTop=b.scrollHeight;
-var inp=document.getElementById('cmsg');if(inp)inp.focus();}
-function sendMsg(){var c=clientById(window._chatCid),el=document.getElementById('cmsg');if(!c||!el.value.trim())return;c.chat=(c.chat||[]);c.chat.push({who:'me',t:el.value.trim()});el.value='';save();render();var b=document.getElementById('chatbox');if(b)b.scrollTop=b.scrollHeight;
-var el2=document.getElementById('cmsg');if(el2)el2.focus();}
+go('chats');var b=document.getElementById('chatbox');if(b)b.scrollTop=b.scrollHeight;}
+function sendMsg(){var c=clientById(window._chatCid),el=document.getElementById('cmsg');if(!c||!el.value.trim())return;c.chat=(c.chat||[]);c.chat.push({who:'me',t:el.value.trim()});el.value='';save();render();var b=document.getElementById('chatbox');if(b)b.scrollTop=b.scrollHeight;}
 function demoMsg(){var c=clientById(window._chatCid);if(!c)return;
-var msgs=['Хорошо, сделаю к завтрашнему дню','Сегодня потренировалась, всё по плану','А можно перенести занятие на вечер?','Спасибо за обратную связь!','Чувствую прогресс, продолжаем','Отправляю отчёт сегодня вечером'];
+var msgs=['Хорошо, сделаю к завтрашнему дню','Сегодня потренировался(лась), всё по плану','А можно перенести занятие на вечер?','Спасибо за обратную связь!','Чувствую прогресс, продолжаем','Отправляю отчёт сегодня вечером'];
 var t=msgs[Math.floor(Math.random()*msgs.length)];
 c.chat.push({who:'them',t:t});c.unread=(c.unread||0)+1;
 save();addLog('Новое сообщение от '+c.name);syncNotifs();updateBell();render();
@@ -566,20 +559,18 @@ if(t==='quests'){c.quests.forEach(function(q,i){h+='<div class="card" style="mar
 if(t==='meas'){h+='<canvas class="chart" id="wchart"></canvas><div class="row" style="margin-top:10px"><input class="inp" id="mw" type="number" step="0.1" placeholder="Вес, кг" style="flex:1"><button class="btn sm" data-act="addmeas">Добавить</button></div>';}
 modal(h);if(t==='meas')drawChart(c);}
 function drawChart(c){var cv=document.getElementById('wchart');if(!cv)return;var d=c.measures;if(d.length<2){var g=cv.getContext('2d');g.font='13px sans-serif';g.fillStyle=getComputedStyle(document.body).getPropertyValue('--tx2');g.fillText('Добавьте минимум 2 замера',10,60);return;}
-var ws=d.map(function(m){return m.w;});var mn=Math.min.apply(null,ws)-1,mx=Math.max.apply(null,ws)+1;var g=cv.getContext('2d'),W=cv.width=Math.max(320,cv.offsetWidth*2),H=cv.height=240;g.clearRect(0,0,W,H);var pts=d.map(function(m,i){return [40+i*(W-60)/(d.length-1),H-30-(m.w-mn)/(mx-mn)*(H-60)];});
+var ws=d.map(function(m){return m.w;});var mn=Math.min.apply(null,ws)-1,mx=Math.max.apply(null,ws)+1;var g=cv.getContext('2d'),W=cv.width=cv.offsetWidth*2,H=cv.height=240;g.clearRect(0,0,W,H);var pts=d.map(function(m,i){return [40+i*(W-60)/(d.length-1),H-30-(m.w-mn)/(mx-mn)*(H-60)];});
 g.strokeStyle='#0d9488';g.lineWidth=5;g.lineJoin='round';g.lineCap='round';g.beginPath();pts.forEach(function(p,i){i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);});g.stroke();
 pts.forEach(function(p){g.beginPath();g.arc(p[0],p[1],7,0,7);g.fillStyle='#14b8a6';g.fill();});}
 function exlibUse(){return S.exlib&&S.exlib.length?S.exlib:EXLIB;}
 function libGroups(){var g={};exlibUse().forEach(function(x){g[x.m]=(g[x.m]||0)+1;});return Object.keys(g).sort(function(a,b){return a.localeCompare(b,'ru');});}
-function vid(u){if(!u)return '';var s=String(u);var m=s.match(/[?&]v=([\w-]{6,})/)||s.match(/youtu\.be\/([\w-]{6,})/);return m?'https://www.youtube.com/embed/'+m[1]:'';}
+function vid(u){if(!u)return '';var s=String(u);var m=s.match(/[?&]v=([\w-]{6,})/)||s.match(/youtu\.be\/([\w-]{6,})/)||s.match(/shorts\/([\w-]{6,})/)||s.match(/embed\/([\w-]{6,})/);return m?'https://www.youtube.com/embed/'+m[1]:'';}
 function libList(){var q=(window._lq||'').toLowerCase(),g=(window._lgroup||''),L=exlibUse(),h='';
 L.forEach(function(x,i){if(q&&x.n.toLowerCase().indexOf(q)<0&&x.m.toLowerCase().indexOf(q)<0)return;if(g&&x.m!==g)return;h+='<div class="item" data-act="exinfo" data-i="'+i+'"><div style="flex:1;min-width:0"><b>'+esc(x.n)+'</b><div style="font-size:12px;color:var(--tx2);margin-top:2px">'+esc(x.m)+'</div></div>'+(x.v?'<span class="pill blue">видео</span>':'')+'</div>';});
 return h||'<div class="empty">Ничего не нашлось</div>';}
 function libChips(){var gs=libGroups(),g=window._lgroup||'';
 return '<div class="chips"><button class="chip '+(g?'':'on')+'" data-act="lgroup" data-g="">Все</button>'+gs.map(function(x){return '<button class="chip '+(g===x?'on':'')+'" data-act="lgroup" data-g="'+esc(x)+'">'+esc(x)+'</button>';}).join('')+'</div>';}
-/* Единая разметка карточки библиотеки — используется и при открытии, и при смене группы */
-function libCard(){return '<div class="row" style="justify-content:space-between"><b style="font-size:17px">Библиотека упражнений</b><button class="btn ghost sm" data-act="libclose">Закрыть</button></div><div class="row" style="margin:12px 0"><input class="inp" id="lq" placeholder="Поиск: название или группа…" value="'+esc(window._lq||'')+'" oninput="libSearch()" style="flex:1"><button class="btn sm" data-act="exnew">Своё</button></div>'+libChips()+'<div id="lbox">'+libList()+'</div><div class="row" style="margin-top:12px"><button class="btn" data-act="libclose">Готово</button></div>';}
-function openLib(){ensureEx();window._lq=window._lq||'';window._libOpen=true;var old=document.getElementById('libov');if(old)old.remove();var d=document.createElement('div');d.className='modal open';d.id='libov';d.style.zIndex='120';d.setAttribute('data-act','libclose');d.innerHTML='<div class="mcard">'+libCard()+'</div>';document.body.appendChild(d);}
+function openLib(){ensureEx();window._lq=window._lq||'';window._libOpen=true;var old=document.getElementById('libov');if(old)old.remove();var d=document.createElement('div');d.className='modal open';d.id='libov';d.style.zIndex='120';d.innerHTML='<div class="mcard"><div class="row" style="justify-content:space-between"><b style="font-size:17px">Библиотека упражнений</b><button class="btn ghost sm" data-act="libclose">Закрыть</button></div><div class="row" style="margin:12px 0"><input class="inp" id="lq" placeholder="Поиск: название или группа…" value="'+esc(window._lq)+'" oninput="libSearch()" style="flex:1"><button class="btn sm" data-act="exnew">Своё</button></div>'+libChips()+'<div id="lbox">'+libList()+'</div><div class="row" style="margin-top:12px"><button class="btn" data-act="libclose">Готово</button></div></div>';document.body.appendChild(d);}
 function libSearch(){window._lq=document.getElementById('lq').value;document.getElementById('lbox').innerHTML=libList();}
 function mset(h){if(window._libOpen){var m=document.querySelector('#libov .mcard');if(m){m.innerHTML=h;return;}}modal(h);}
 function exInfo(i){window._ei=i;var x=exlibUse()[i];if(!x)return;var vh=vid(x.v);
@@ -613,12 +604,11 @@ if(S.calMode==='list')return rSchedList();
 return rCal();}
 function rSchedList(){
 var h='<h1 class="title">Расписание</h1><div class="row" style="margin:18px 0 8px"><button class="btn" data-act="addsess">Занятие</button><button class="btn ghost" data-act="lib" data-f="">Библиотека</button></div><div class="tabbar"><button data-act="caltab" data-m="cal">Календарь</button><button class="on" data-act="caltab" data-m="list">Все дни</button></div><div class="list">';
-var offs={};S.sessions.forEach(function(s){var o=sessOff(s);(offs[o]=offs[o]||[]).push(s);});
-var keys=Object.keys(offs).map(Number).sort(function(a,b){return a-b;});
-if(!keys.length)h+='<div class="empty">Занятий нет — нажмите «Занятие», чтобы создать первое</div>';
+var days={};S.sessions.forEach(function(s){var o=sessionOff(s);(days[o]=days[o]||[]).push(s);});
+var keys=Object.keys(days).map(Number).sort(function(a,b){return a-b;});
 keys.forEach(function(off){var d=dateFromOff(off);
-h+='<h2 class="sec">'+(off===0?'Сегодня':off===1?'Завтра':fmt(d))+'</h2>';
-offs[off].sort(function(a,b){return a.time<b.time?-1:1;}).forEach(function(s){h+=sessCard(s);});});
+h+='<h2 class="sec">'+(off===0?'Сегодня':off===1?'Завтра':off===-1?'Вчера':fmt(d))+'</h2>';
+days[off].forEach(function(s){h+=sessCard(s);});});
 return h+'</div>';}
 function rCal(){
 var sel=(S.calSel==null?0:+S.calSel);
@@ -629,7 +619,7 @@ h+='<div class="daystrip" id="daystrip">';
 var WS=['вс','пн','вт','ср','чт','пт','сб'];
 for(var o=-14;o<=30;o++){
 var dt=dateFromOff(o);
-var cnt=S.sessions.filter(function(s){return sessOff(s)===o;}).length;
+var cnt=S.sessions.filter(function(s){return sessionOff(s)===o;}).length;
 h+='<div class="sd'+(o===0?' today':'')+(o===sel?' sel':'')+'" data-act="calday" data-off="'+o+'"><span>'+dt.getDate()+'</span><small>'+WS[dt.getDay()]+'</small>'+(cnt?'<span class="dot"></span>':'')+'</div>';
 }
 h+='</div>';
@@ -646,25 +636,25 @@ for(var i=0;i<lead;i++)h+='<div></div>';
 for(var d=1;d<=dim;d++){
 var dt2=new Date(y,m,d);
 var off=Math.round((dt2-base)/86400000);
-var cnt2=S.sessions.filter(function(s){return sessOff(s)===off;}).length;
+var cnt2=S.sessions.filter(function(s){return sessionOff(s)===off;}).length;
 h+='<div class="cd'+(off===0?' today':'')+(off===sel?' sel':'')+'" data-act="calday" data-off="'+off+'">'+d+(cnt2?'<span class="dot"></span>':'')+'</div>';
 }
 h+='</div><div style="font-size:12.5px;color:var(--tx2);margin-top:10px">точка — в этот день есть занятия</div></div></div>';
 var dd=dateFromOff(sel);
-h+='<div class="calrow"><div class="daycol"><h2 class="sec">'+(sel===0?'Сегодня':sel===1?'Завтра':fmt(dd))+'</h2><div class="list">';
-var day=S.sessions.filter(function(s){return sessOff(s)===sel;}).sort(function(a,b){return a.time<b.time?-1:1;});
+h+='<div class="calrow"><div class="daycol"><h2 class="sec">'+(sel===0?'Сегодня':sel===1?'Завтра':sel===-1?'Вчера':fmt(dd))+'</h2><div class="list">';
+var day=S.sessions.filter(function(s){return sessionOff(s)===sel;}).sort(function(a,b){return a.time<b.time?-1:1;});
 if(!day.length)h+='<div class="empty">В этот день занятий нет</div>';
 day.forEach(function(s){h+=sessCard(s);});
 h+='</div><div class="row" style="margin-top:10px"><button class="btn ghost sm" data-act="addsessday" data-iso="'+iso(dd)+'">Добавить на этот день</button></div></div></div>';
 return h;}
 function centerStrip(){var st=document.getElementById('daystrip');if(!st)return;var el=st.querySelector('.sd.sel')||st.querySelector('.sd.today');if(!el)return;st.scrollLeft=el.offsetLeft-st.offsetLeft-(st.clientWidth-el.offsetWidth)/2;}
 function sessForm(s,preIso){
-var isNew=!s;var t=s?{title:s.title,type:s.type,time:s.time,iso:s.iso||iso(today0()),ex:s.ex||'',who:s.who}:null;
+var isNew=!s;var t=s?{title:s.title,type:s.type,time:s.time,date:s.date,ex:s.ex||'',who:s.who}:null;
 var h='<b style="font-size:17px">'+(isNew?'Новое занятие':'Редактирование занятия')+'</b>'
 +'<label class="fl">Название</label><input class="inp" id="st" value="'+esc(isNew?'Тренировка':t.title)+'">'
 +'<label class="fl">Тип</label><select class="inp" id="sty"><option value="indiv"'+(!isNew&&t.type==='indiv'?' selected':'')+'>Индивидуальное</option><option value="group"'+(!isNew&&t.type==='group'?' selected':'')+'>Групповое</option><option value="online"'+(!isNew&&t.type==='online'?' selected':'')+'>Онлайн</option></select>'
 +'<label class="fl">Время</label><input class="inp" id="stm" type="time" value="'+esc(isNew?'10:00':t.time)+'">'
-+'<label class="fl">Дата</label><input class="inp" id="sdd" type="date" value="'+esc(isNew?(preIso||iso(today0())):t.iso)+'">'
++'<label class="fl">Дата</label><input class="inp" id="sdd" type="date" value="'+esc(isNew?(preIso||iso(today0())):t.date)+'">'
 +'<label class="fl">Комплекс упражнений (каждое с новой строки)</label><textarea class="inp" id="sex" style="min-height:90px;resize:vertical" placeholder="Суставная разминка&#10;Приседания без веса&#10;Планка">'+esc(isNew?'':t.ex)+'</textarea><div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="lib" data-f="new">Выбрать из библиотеки</button></div>'
 +'<label class="fl">Назначить клиентам</label>';
 S.clients.forEach(function(c){var chk=isNew?false:t.who.indexOf(c.id)>=0;
@@ -674,7 +664,7 @@ modal(h);}
 function readSessForm(){
 var who=[];document.querySelectorAll('#mcard input[data-c]').forEach(function(cb){if(cb.checked)who.push(cb.getAttribute('data-c'));});
 var dv=document.getElementById('sdd').value||iso(today0());
-return {iso:dv,time:document.getElementById('stm').value||'10:00',title:document.getElementById('st').value||'Занятие',type:document.getElementById('sty').value,ex:document.getElementById('sex').value,who:who};}
+return {date:dv,time:document.getElementById('stm').value||'10:00',title:document.getElementById('st').value||'Занятие',type:document.getElementById('sty').value,ex:document.getElementById('sex').value,who:who};}
 function rChecks(){var h='<h1 class="title">Проверки</h1><div class="list" style="margin-top:18px">';var n=0;
 S.clients.forEach(function(c){if(!c.report)return;n++;h+='<div class="card"><div class="row" style="justify-content:space-between"><b style="display:flex;align-items:center;gap:12px">'+avh(c,1)+esc(c.name)+'</b><span class="pill gray">'+esc(c.report.date)+'</span></div><div style="margin:8px 0;font-size:14px"><span class="pill blue">'+esc(c.report.quest)+'</span></div><p style="font-size:14px;color:var(--tx2);line-height:1.5">'+esc(c.report.text)+'</p><div class="row" style="margin-top:12px"><button class="btn sm" data-act="approve" data-id="'+c.id+'">Засчитать · +50 XP</button><button class="btn sm danger" data-act="reject" data-id="'+c.id+'">Отклонить</button></div></div>';});
 if(!n)h+='<div class="empty">Все отчёты обработаны</div>';
@@ -685,15 +675,18 @@ if(!S.rewards.length)h+='<div class="empty">Добавьте первые наг
 if(S.purchases.length){h+='<h2 class="sec">Заявки на покупку</h2>';
 S.purchases.forEach(function(p,i){var c=clientById(p.cid);h+='<div class="card"><div class="row" style="justify-content:space-between"><span>'+esc(c?c.name:'')+' → <b>'+esc(p.n)+'</b></span><button class="btn sm" data-act="okpurchase" data-i="'+i+'">Выдать</button></div></div>';});}
 return h+'</div>';}
-function rSettings(){var h='<h1 class="title">Настройки</h1><div class="card" style="margin-top:18px"><b>Код приглашения</b><div class="row" style="margin-top:10px"><span class="pill blue" style="font-size:14px;padding:8px 16px" id="codepill">'+S.invite+'</span><button class="btn ghost sm" data-act="copycode">Скопировать</button><button class="btn ghost sm" data-act="regencode">Обновить</button></div><p style="font-size:13.5px;color:var(--tx2);margin-top:10px">Код генерируется случайно: буквы и цифры, без похожих символов (0/O, 1/I). Кнопка «Обновить» выдаёт новый код — старый сразу перестаёт действовать.</p></div><div class="card" style="margin-top:14px"><b>Уведомления</b><p style="font-size:13.5px;color:var(--tx2);margin:8px 0">Появляются сами: отчёт на проверке → «Проверки», молчание 7+ дней → профиль, сообщение → «Чаты», заявка на награду → «Лавка». Разрешившиеся исчезают автоматически. В списке: '+S.notifs.length+', непрочитанных: '+unreadCount()+'.</p><div class="row"><button class="btn ghost sm" data-act="notifs">Открыть уведомления</button><button class="btn danger sm" data-act="notifclear">Очистить прочитанные</button></div></div><div class="card" style="margin-top:14px"><b>Дашборд</b><p style="font-size:13.5px;color:var(--tx2);margin:8px 0">Виджеты и блоки: порядок меняется перетаскиванием, состав — кнопкой «Настроить» на дашборде.</p><div class="row"><button class="btn ghost sm" data-act="dashcfg">Открыть настройку дашборда</button></div></div><div class="card" style="margin-top:14px"><b>Тема оформления</b><div class="tabbar">'+[['light','Светлая'],['dark','Тёмная'],['auto','Авто']].map(function(x){return '<button class="'+(S.theme===x[0]?'on':'')+'" data-act="theme2" data-t="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div></div><div class="card" style="margin-top:14px"><b>Библиотека упражнений</b><p style="font-size:13.5px;color:var(--tx2);margin:8px 0">Упражнений в базе: '+exlibUse().length+'. Каждое можно отредактировать или удалить в самой библиотеке.</p><div class="row"><button class="btn danger sm" data-act="resetexlib">Вернуть стандартные 103</button></div></div><div class="card" style="margin-top:14px"><b>Резервные копии</b><p style="font-size:13.5px;color:var(--tx2);margin:8px 0">Экспорт сохраняет все данные в JSON-файл. Импорт заменяет текущие данные файлом из резервной копии.</p><div class="row"><button class="btn ghost sm" data-act="export">Экспорт</button><button class="btn ghost sm" data-act="import">Импорт</button></div></div><div class="card" style="margin-top:14px"><b>Данные</b><p style="font-size:13.5px;color:var(--tx2);margin:8px 0">Всё хранится в этом браузере (демо-режим).</p><div class="row"><button class="btn danger sm" data-act="resetdemo">Сбросить демо-данные</button></div></div>';
+function rSettings(){var h='<h1 class="title">Настройки</h1><div class="card" style="margin-top:18px"><b>Код приглашения</b><div class="row" style="margin-top:10px"><span class="pill blue" style="font-size:14px;padding:8px 16px" id="codepill">'+S.invite+'</span><button class="btn ghost sm" data-act="copycode">Скопировать</button><button class="btn ghost sm" data-act="regencode">Обновить</button></div><p style="font-size:13.5px;color:var(--tx2);margin-top:10px">Код генерируется случайно: буквы и цифры, без похожих символов (0/O, 1/I). Кнопка «Обновить» выдаёт новый код — старый сразу перестаёт действовать.</p></div><div class="card" style="margin-top:14px"><b>Пароль входа</b><div class="row" style="margin-top:10px"><input class="inp" id="npw" type="password" placeholder="Новый пароль" style="max-width:220px"><button class="btn sm" data-act="savenpw">Сменить</button></div><p style="font-size:13.5px;color:var(--tx2);margin-top:10px">Пароль хранится вместе с данными в этом браузере: это защита от случайных глаз, а не полноценная авторизация.</p></div><div class="card" style="margin-top:14px"><b>Уведомления</b><p style="font-size:13.5px;color:var(--tx2);margin:8px 0">Появляются сами: отчёт на проверке → «Проверки», молчание 7+ дней → профиль, сообщение → «Чаты», заявка на награду → «Лавка». Разрешившиеся исчезают автоматически. В списке: '+S.notifs.length+', непрочитанных: '+unreadCount()+'.</p><div class="row"><button class="btn ghost sm" data-act="notifs">Открыть уведомления</button><button class="btn danger sm" data-act="notifclear">Очистить прочитанные</button></div></div><div class="card" style="margin-top:14px"><b>Дашборд</b><p style="font-size:13.5px;color:var(--tx2);margin:8px 0">Виджеты и блоки: порядок меняется перетаскиванием, состав — кнопкой «Настроить» на дашборде.</p><div class="row"><button class="btn ghost sm" data-act="dashcfg">Открыть настройку дашборда</button></div></div><div class="card" style="margin-top:14px"><b>Тема оформления</b><div class="tabbar">'+[['light','Светлая'],['dark','Тёмная'],['auto','Авто']].map(function(x){return '<button class="'+(S.theme===x[0]?'on':'')+'" data-act="theme2" data-t="'+x[0]+'">'+x[1]+'</button>';}).join('')+'</div></div><div class="card" style="margin-top:14px"><b>Библиотека упражнений</b><p style="font-size:13.5px;color:var(--tx2);margin:8px 0">Упражнений в базе: '+exlibUse().length+'. Каждое можно отредактировать или удалить в самой библиотеке.</p><div class="row"><button class="btn danger sm" data-act="resetexlib">Вернуть стандартные 103</button></div></div><div class="card" style="margin-top:14px"><b>Резервные копии</b><p style="font-size:13.5px;color:var(--tx2);margin:8px 0">Экспорт сохраняет все данные в JSON-файл. Импорт заменяет текущие данные файлом из резервной копии.</p><div class="row"><button class="btn ghost sm" data-act="export">Экспорт</button><button class="btn ghost sm" data-act="import">Импорт</button></div></div><div class="card" style="margin-top:14px"><b>Данные</b><p style="font-size:13.5px;color:var(--tx2);margin:8px 0">Всё хранится в этом браузере (демо-режим).</p><div class="row"><button class="btn danger sm" data-act="resetdemo">Сбросить демо-данные</button></div></div>';
 return h;}
+function copyText(t){
+function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();toast(ok?'Код скопирован':'Скопируйте вручную: '+t);}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Код скопирован');},fallback);else fallback();}
 function exportData(){var blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
 var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='fitquest_backup_'+iso(new Date())+'.json';a.click();
 setTimeout(function(){URL.revokeObjectURL(a.href);},2000);addLog('Экспорт резервной копии');toast('Файл сохранён');}
 function openImport(){modal('<b style="font-size:17px">Импорт данных</b><p style="font-size:13.5px;color:var(--tx2);margin:8px 0">Выберите файл резервной копии (.json). Текущие данные будут полностью заменены.</p><input type="file" id="impf" accept=".json,application/json" class="inp" style="padding:8px"><div class="row" style="margin-top:14px"><button class="btn" data-act="doimport">Импортировать</button><button class="btn ghost sm" data-act="closemodal2">Отмена</button></div>');}
 function doImport(){var f=document.getElementById('impf').files[0];if(!f){toast('Сначала выберите файл');return;}
 var r=new FileReader();
-r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!o.clients||!o.sessions)throw new Error('bad');S=o;S.auth=true;normalize();save();renderNav();applyTheme();render();closeModal();addLog('Импорт данных из файла');toast('Данные импортированы');}catch(e){toast('Файл не похож на резервную копию FitQuest');}};
+r.onload=function(){try{var o=JSON.parse(r.result);if(!o||!o.clients||!o.sessions)throw new Error('bad');S=o;S.auth=true;if(!S.pass)S.pass='1234';if(!S.clientSort)S.clientSort='xp';S.clients.forEach(function(c){if(!c.chat)c.chat=[];});S.sessions.forEach(function(s){if(/^\d+$/.test(String(s.date)))s.date=offToIso(+s.date);});normalize();save();renderNav();applyTheme();render();closeModal();addLog('Импорт данных из файла');toast('Данные импортированы');}catch(e){toast('Файл не похож на резервную копию FitQuest');}};
 r.readAsText(f);}
 document.addEventListener('click',function(e){var el=e.target.closest('[data-act]');if(!el)return;var act=el.getAttribute('data-act');
 if(act==='nav')go(el.getAttribute('data-v'));
@@ -711,9 +704,10 @@ else if(act==='dashsave')dashSaveCfg();
 else if(act==='dashreset'){S.dashHide=[];save();closeModal();render();toast('Все виджеты и блоки возвращены');}
 else if(act==='addwidget')dashAddWidget();
 else if(act==='delwidget')dashDelWidget(el.getAttribute('data-id'));
+else if(act==='savenpw'){var np=document.getElementById('npw');if(!np||!np.value.trim()){toast('Введите пароль');return;}S.pass=np.value;save();addLog('Пароль входа изменён');toast('Пароль обновлён');}
 else if(act==='closemodal2')closeModal();else if(act==='closemodal'&&e.target.id==='modal')closeModal();
 else if(act==='libclose'){var ov=document.getElementById('libov');if(ov&&(e.target.id==='libov'||e.target.closest('button'))){ov.remove();window._libOpen=false;}}
-else if(act==='lgroup'){window._lgroup=el.getAttribute('data-g')||'';var qEl=document.getElementById('lq');if(qEl)window._lq=qEl.value;var m=document.querySelector('#libov .mcard');if(m){m.innerHTML=libCard();var nq=document.getElementById('lq');if(nq&&window._lq)nq.value=window._lq;}}
+else if(act==='lgroup'){window._lgroup=el.getAttribute('data-g')||'';var m=document.querySelector('#libov .mcard');var q=document.getElementById('lq');window._lq=q?q.value:'';m.innerHTML=m.innerHTML.replace(/<div class="chips">[\s\S]*?<\/div><div id="lbox">[\s\S]*<\/div><div class="row" style="margin-top:12px">/,libChips()+'<div id="lbox">'+libList()+'</div><div class="row" style="margin-top:12px">');}
 else if(act==='client')openClient(el.getAttribute('data-id'));
 else if(act==='chatopen')openChat(el.getAttribute('data-id'));
 else if(act==='chatsback'){window._chatCid=null;render();}
@@ -726,9 +720,7 @@ else if(act==='saveclient'){var nn=document.getElementById('ncname').value.trim(
 else if(act==='addquest'){modal('<b style="font-size:17px">Новый квест</b><label class="fl">Название</label><input class="inp" id="nqname" placeholder="Блок «Спина и осанка»"><label class="fl">Сколько дней (цель)</label><input class="inp" id="nqt" type="number" value="21" min="1"><div class="row" style="margin-top:14px"><button class="btn" data-act="savequest">Добавить</button><button class="btn ghost sm" data-act="closemodal2">Отмена</button></div>');}
 else if(act==='savequest'){var qn=document.getElementById('nqname').value.trim();if(!qn){toast('Введите название');return;}var qt=parseInt(document.getElementById('nqt').value)||21;var cq=clientById(window._cid);cq.quests.push({n:qn,d:0,t:qt});save();addLog('Добавлен квест «'+qn+'» · '+cq.name);clientTab('quests');toast('Квест добавлен');}
 else if(act==='delquest'){var c4=clientById(window._cid);c4.quests.splice(+el.getAttribute('data-i'),1);save();clientTab('quests');}
-else if(act==='addmeas'){var c5=clientById(window._cid),w=parseFloat(document.getElementById('mw').value);
-if(isNaN(w)||w<=0){toast('Введите корректный вес');return;}
-c5.measures.push({d:iso(new Date()),w:w});save();clientTab('meas');toast('Замер добавлен');}
+else if(act==='addmeas'){var c5=clientById(window._cid),w=parseFloat(document.getElementById('mw').value);if(!w)return;var d=new Date();c5.measures.push({d:d.getDate()+'.'+(d.getMonth()+1),w:w});save();clientTab('meas');toast('Замер добавлен');}
 else if(act==='sendmsg')sendMsg();
 else if(act==='addsess')sessForm(null);
 else if(act==='addsessday')sessForm(null,el.getAttribute('data-iso'));
@@ -737,14 +729,15 @@ else if(act==='caltab'){S.calMode=el.getAttribute('data-m');save();render();}
 else if(act==='calmv'){S.calM=(S.calM||0)+ +el.getAttribute('data-d');save();render();}
 else if(act==='calday'){S.calSel=+el.getAttribute('data-off');save();render();}
 else if(act==='calfold'){S.calOpen=!S.calOpen;save();render();}
-else if(act==='savesess'){var f=readSessForm();S.sessions.push({id:'s'+Date.now(),iso:f.iso,time:f.time,title:f.title,type:f.type,ex:f.ex,who:f.who,done:[]});save();closeModal();render();addLog('Создано занятие «'+f.title+'»');toast('Занятие создано');}
-else if(act==='savesessedit'){var se2=S.sessions.find(function(x){return x.id===el.getAttribute('data-id');});if(!se2)return;var f2=readSessForm();se2.iso=f2.iso;se2.time=f2.time;se2.title=f2.title;se2.type=f2.type;se2.ex=f2.ex;se2.who=f2.who;se2.done=(se2.done||[]).filter(function(cid){return f2.who.indexOf(cid)>=0;});save();closeModal();render();addLog('Занятие изменено · '+f2.title);toast('Занятие обновлено');}
+else if(act==='savesess'){var f=readSessForm();S.sessions.push({id:'s'+Date.now(),date:f.date,time:f.time,title:f.title,type:f.type,ex:f.ex,who:f.who,done:[]});save();closeModal();render();addLog('Создано занятие «'+f.title+'»');toast('Занятие создано');}
+else if(act==='savesessedit'){var se2=S.sessions.find(function(x){return x.id===el.getAttribute('data-id');});if(!se2)return;var f2=readSessForm();se2.date=f2.date;se2.time=f2.time;se2.title=f2.title;se2.type=f2.type;se2.ex=f2.ex;se2.who=f2.who;se2.done=(se2.done||[]).filter(function(cid){return f2.who.indexOf(cid)>=0;});save();closeModal();render();addLog('Занятие изменено · '+f2.title);toast('Занятие обновлено');}
 else if(act==='dupsess'){var sd=S.sessions.find(function(x){return x.id===el.getAttribute('data-id');});if(!sd)return;var cp=JSON.parse(JSON.stringify(sd));cp.id='s'+Date.now();cp.done=[];S.sessions.push(cp);save();render();addLog('Занятие продублировано · '+sd.title);toast('Копия создана');}
 else if(act==='delsess'){if(!confirm('Удалить занятие?'))return;var sx=S.sessions.find(function(x){return x.id===el.getAttribute('data-id');});S.sessions=S.sessions.filter(function(x){return x.id!==el.getAttribute('data-id');});save();render();addLog('Занятие удалено · '+(sx?sx.title:''));}
 else if(act==='assigntgl'){var s2=S.sessions.find(function(x){return x.id===el.getAttribute('data-s');});if(!s2)return;var cid2=el.getAttribute('data-c');s2.done=s2.done||[];s2.who=s2.who||[];if(s2.who.indexOf(cid2)<0)s2.who.push(cid2);var k=s2.done.indexOf(cid2);if(k>=0){s2.done.splice(k,1);toast('Проведение снято');}else{s2.done.push(cid2);var cc2=clientById(cid2);addLog('Тренировка проведена · '+s2.title+' · '+(cc2?cc2.name:''));toast('Тренировка проведена');}save();render();}
 else if(act==='assign'){window._sid=el.getAttribute('data-id');var s3=S.sessions.find(function(x){return x.id===window._sid;});if(!s3)return;var list=S.clients.map(function(c){return '<label style="display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px"><input type="checkbox" data-c="'+c.id+'" '+(s3.who.indexOf(c.id)>=0?'checked':'')+'> '+esc(c.name)+'</label>';}).join('');modal('<b style="font-size:17px">Назначить клиентов</b><div style="margin-top:10px">'+(list||'<div class="empty">Сначала добавьте клиентов</div>')+'</div><div class="row" style="margin-top:14px"><button class="btn" data-act="saveassign">Сохранить</button></div>');}
 else if(act==='saveassign'){var s4=S.sessions.find(function(x){return x.id===window._sid;});if(!s4)return;s4.who=[];document.querySelectorAll('#mcard input[data-c]').forEach(function(cb){if(cb.checked)s4.who.push(cb.getAttribute('data-c'));});s4.done=(s4.done||[]).filter(function(cid){return s4.who.indexOf(cid)>=0;});save();closeModal();render();toast('Назначено');}
 else if(act==='editex'){window._sid=el.getAttribute('data-id');var s5=S.sessions.find(function(x){return x.id===window._sid;});if(!s5)return;modal('<b style="font-size:17px">Комплекс упражнений</b><label class="fl">Каждое упражнение с новой строки</label><textarea class="inp" id="sex2" style="min-height:140px;resize:vertical">'+esc(s5.ex||'')+'</textarea><div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="lib" data-f="edit">Выбрать из библиотеки</button></div><div class="row" style="margin-top:14px"><button class="btn" data-act="saveex">Сохранить</button></div>');}
+else if(act==='saveex'){var s6=S.sessions.find(function(x){return x.id===window._sid;});if(!s6)return;s6.ex=document.getElementById('sex2').value;save();closeModal();render();toast('Ком
 else if(act==='saveex'){var s6=S.sessions.find(function(x){return x.id===window._sid;});if(!s6)return;s6.ex=document.getElementById('sex2').value;save();closeModal();render();toast('Комплекс сохранён');}
 else if(act==='lib'){window._libFrom=el.getAttribute('data-f')||null;openLib();}
 else if(act==='libback')openLib();
@@ -769,18 +762,18 @@ else if(act==='savereward'){var rn=document.getElementById('nrn').value.trim();i
 else if(act==='delreward'){S.rewards.splice(+el.getAttribute('data-i'),1);save();render();}
 else if(act==='okpurchase'){S.purchases.splice(+el.getAttribute('data-i'),1);save();render();addLog('Награда выдана');toast('Награда выдана');}
 else if(act==='regencode'){S.invite=genCode();save();render();addLog('Код приглашения обновлён');toast('Новый код: '+S.invite);}
-else if(act==='copycode'){var ok=false;
-try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(S.invite);ok=true;}}catch(e){}
-if(!ok){var ta=document.createElement('textarea');ta.value=S.invite;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e2){}ta.remove();}
-toast('Код скопирован');}
+else if(act==='copycode'){copyText(S.invite);}
 else if(act==='export')exportData();
 else if(act==='import')openImport();
 else if(act==='doimport')doImport();
-else if(act==='resetdemo'){S=demo();S.auth=true;normalize();save();renderNav();applyTheme();render();toast('Демо-данные восстановлены');}});
-function tryLogin(){var p=document.getElementById('pw');if(p.value==='1234'){S.auth=true;save();showChrome();addLog('Вход в кабинет тренера');}else toast('Неверный пароль');}
+else if(act==='resetdemo'){S=demo();S.auth=true;S.pass='1234';normalize();save();renderNav();applyTheme();render();toast('Демо-данные восстановлены');}});
+function tryLogin(){var p=document.getElementById('pw');if(p.value===S.pass){S.auth=true;save();showChrome();addLog('Вход в кабинет тренера');}else toast('Неверный пароль');}
 function showChrome(){document.body.classList.add('authed');document.getElementById('burger').style.display='';document.getElementById('bellBtn').style.display='';document.getElementById('nav').style.display='flex';renderNav();render();}
 function boot(){try{if(localStorage.getItem('fq_side')==='1'&&window.innerWidth>860)document.body.classList.add('sidehide');}catch(e){}
 tickDate();
 if(S.auth){showChrome();return;}
 document.getElementById('nav').style.display='none';
-document.getElementById('app').innerHTML='<div style="max-width:400px;margin:12vh auto"><div class="card" style="padding:34px 30px;text-align:center"><div style="display:flex;justify-content:center;background:linear-gradient(120deg,rgba(13,148,136,.12),rgba(20,184,166,.12));width:76px;height:76px;border-radius:24px;margin:0 auto 14px;align-items:center;color:
+document.getElementById('app').innerHTML='<div style="max-width:400px;margin:12vh auto"><div class="card" style="padding:34px 30px;text-align:center"><div style="display:flex;justify-content:center;background:linear-gradient(120deg,rgba(13,148,136,.12),rgba(20,184,166,.12));width:76px;height:76px;border-radius:24px;margin:0 auto 14px;align-items:center;color:var(--acc)">'+ico('dumbbell')+'</div><h1 style="font-size:22px;font-weight:800;margin:8px 0 4px">FitQuest</h1><p style="color:var(--tx2);font-size:14px;margin-bottom:16px">Кабинет тренера · демо-пароль: '+esc(S.pass)+'</p><input class="inp" id="pw" type="password" placeholder="Пароль" onkeydown="if(event.key===&apos;Enter&apos;)tryLogin()"><button class="btn" style="width:100%;margin-top:14px;justify-content:center" onclick="tryLogin()">Войти</button></div></div>';}
+boot();
+</script>
+</body></html>
