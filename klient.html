@@ -150,8 +150,7 @@ var S=loadS();
 function normalize(){
 if(!S.clients)S.clients=[];if(!S.sessions)S.sessions=[];
 if(!S.rewards)S.rewards=[];if(!S.purchases)S.purchases=[];
-S.clients.forEach(function(c){if(!c.chat)c.chat=[];if(!c.quests)c.quests=[];if(!c.measures)c.measures=[];});
-S.sessions.forEach(function(s){if(!s.iso){s.iso=iso(dateFromOff(+s.date||0));delete s.date;}});}
+S.clients.forEach(function(c){if(!c.chat)c.chat=[];if(!c.quests)c.quests=[];if(!c.measures)c.measures=[];});}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 var ST={cid:null,seen:0};
 try{var _st=localStorage.getItem(CK);if(_st)ST=JSON.parse(_st)||ST;}catch(e){}
@@ -160,7 +159,10 @@ function me(){for(var i=0;i<S.clients.length;i++)if(S.clients[i].id===ST.cid)ret
 function today0(){var d=new Date();d.setHours(0,0,0,0);return d;}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function dateFromOff(off){var d=today0();d.setDate(d.getDate()+off);return d;}
-function sessOff(s){if(!s.iso)return +s.date||0;return Math.round((new Date(s.iso+'T00:00:00')-today0())/86400000);}
+function sessOff(s){
+if(s.iso)return Math.round((new Date(s.iso+'T00:00:00')-today0())/86400000);
+if(/^\d{4}-\d{2}-\d{2}$/.test(String(s.date)))return Math.round((new Date(s.date+'T00:00:00')-today0())/86400000);
+return +s.date||0;}
 function exlibUse(){return S.exlib&&S.exlib.length?S.exlib:MINILIB;}
 var MON=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
 function fmt(d){return d.getDate()+' '+MON[d.getMonth()];}
