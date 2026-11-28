@@ -263,7 +263,7 @@ var h='<h1 class="title">Замеры</h1><div class="card" style="margin-top:14
 if(c.measures.length){h+='<div class="list" style="margin-top:12px">';
 c.measures.slice().reverse().forEach(function(m){h+='<div class="item" style="cursor:default"><span class="pill gray" style="flex-shrink:0">'+esc(m.d)+'</span><b>'+m.w+' кг</b></div>';});
 h+='</div>';}
-return h;}
+setTimeout(function(){drawChart(c);},0);return h;}
 function drawChart(c){var cv=document.getElementById('wchart');if(!cv||!c)return;var d=c.measures||[];
 if(d.length<2){var g0=cv.getContext('2d');g0.font='13px sans-serif';g0.fillStyle=getComputedStyle(document.body).getPropertyValue('--tx2');g0.fillText('Добавьте минимум 2 замера',10,60);return;}
 var ws=d.map(function(m){return m.w;});var mn=Math.min.apply(null,ws)-1,mx=Math.max.apply(null,ws)+1;
